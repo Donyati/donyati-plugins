@@ -1,6 +1,6 @@
 # Donyati Expert Agents — Claude Plugin
 
-**v2.13.0** — Access Donyati's 26+ AI expert agents and client knowledge from **Claude Code**, **Claude Desktop**, **claude.ai web**, or **ChatGPT**.
+**v2.14.0** — Access Donyati's 26+ AI expert agents and client knowledge from **Claude Code**, **Claude Desktop**, **claude.ai web**, or **ChatGPT**.
 
 Built for Sales, Marketing, Presales, and Customer Success teammates who want to consult expert agents, compare platforms, summarize documents, and search Donyati's verified knowledge base directly from Claude — terminal, desktop app, or browser.
 
@@ -49,7 +49,7 @@ You should see your key name, owner email, and rate limit. If you do, you're don
 
 ---
 
-## Commands (v2.13.0)
+## Commands (v2.14.0)
 
 **Talk to experts**
 
@@ -59,9 +59,11 @@ You should see your key name, owner email, and rate limit. If you do, you're don
 | `/donyati-compare` | Multi-agent platform comparison with neutral synthesis |
 | `/donyati-knowledge` | Search the verified platform knowledge base |
 | `/donyati-accelerators` | Search Donyati's delivery accelerator library — scripts, templates, workbooks, toolkits |
+| `/donyati-product-docs` | Find, search, generate or publish a Donyati IP product's documents — one-pagers, guides, release notes, decks |
 | `/donyati-platforms` | List all platforms we cover with article counts |
 | `/donyati-agents` | Full agent roster — platforms, industries, Donyati specialty agents |
 | `/donyati-client-agent` | Ask a client's own published assistant a question as one of their users would — documents-only, persona-framed |
+| `/donyati-scope` | Discovery / scoping question set for an engagement, built from each platform's expert agent and the client's own knowledge |
 
 > **Tip:** add `— industry: insurance` (or any slug from `/donyati-agents`) to `/donyati-ask` for an industry-framed answer — 16 verticals supported.
 
@@ -91,9 +93,10 @@ You should see your key name, owner email, and rate limit. If you do, you're don
 | Command | What it does |
 |---|---|
 | `/donyati-deliverables` | List and generate deliverables for a client — 11 types: RFP response (PowerPoint), executive summary, client briefing, assessment summary, custom summary (web decks), requirements, data source inventory, response repository (Word docs), plus three interactive HTML deliverables — swimlane, roadmap, architecture diagram |
+| `/donyati-diagram` | Draw one Donyati-branded diagram as a PNG picture, from Mermaid, D2 or a designed archetype (layers, pillars, journey, hub and spoke, funnel, capability map, comparison) |
 | `/donyati-rfp-response` | Generate an RFP/proposal response deck (PowerPoint) |
 | `/donyati-proposals` | Answer an RFP question by question: list proposals, read the question tree, draft grounded answers with sources, accept answers, export to Word |
-| `/donyati-interactive` | Generate an interactive HTML deliverable — swimlane, roadmap, or architecture diagram — with viewer/download/share links |
+| `/donyati-interactive` | Assessment Kit: generate an interactive deliverable — swimlane, roadmap, or architecture diagram — with viewer/download/share links. Needs the Assessment Kit permission, and the kit switched on for the client |
 | `/donyati-demo-assessment` | Score a vendor demo against the client's requirement areas — evidence tier and a verified transcript citation behind every score |
 | `/donyati-review-assessment` | Expert review of an assessment template's dimensions, questions and maturity levels before it's published |
 | `/donyati-assessment` | Draft a client assessment from a project's ingested material, and check the state of the ones already drafted (a consultant publishes it) |
@@ -139,13 +142,15 @@ Two steps, no terminal, no API key — your Donyati Microsoft 365 account *is* t
 3. Click **Add** / **Connect**. A **Microsoft sign-in popup** opens — sign in with your Donyati account (same one you use for Outlook/Teams/the Expert Agents web app). Approve. The tools and slash commands appear.
 4. **Verify:** type `/` in a new chat — you should see the `donyati-*` commands under the connector. Or say *"Use the Donyati whoami tool to confirm my access."*
 
-**Slash commands now work in Desktop too.** The connector exposes the same `/donyati-*` commands as Claude Code — `/donyati-ask`, `/donyati-compare`, `/donyati-knowledge`, `/donyati-accelerators`, `/donyati-platforms`, `/donyati-agents`, `/donyati-clients`, `/donyati-projects`, `/donyati-client-search`, `/donyati-add-knowledge`, `/donyati-briefing`, `/donyati-upload`, `/donyati-new-client`, `/donyati-new-project`, `/donyati-poc`, `/donyati-deliverables`, `/donyati-rfp-response`, `/donyati-proposals`, `/donyati-interactive`, `/donyati-demo-assessment`, `/donyati-assessment`, `/donyati-review-assessment`, `/donyati-review`, `/donyati-sow-review`, `/donyati-summarize`, `/donyati-start`, `/donyati-help` — they fill in a short form and drive the right tool for you. You can still just describe what you want in plain English instead. Full translation table + examples in `USAGE_GUIDE.md` §3B.
+**Slash commands now work in Desktop too.** The connector exposes the same `/donyati-*` commands as Claude Code — `/donyati-ask`, `/donyati-scope`, `/donyati-compare`, `/donyati-knowledge`, `/donyati-accelerators`, `/donyati-platforms`, `/donyati-agents`, `/donyati-clients`, `/donyati-projects`, `/donyati-client-search`, `/donyati-add-knowledge`, `/donyati-briefing`, `/donyati-upload`, `/donyati-new-client`, `/donyati-new-project`, `/donyati-poc`, `/donyati-deliverables`, `/donyati-diagram`, `/donyati-rfp-response`, `/donyati-proposals`, `/donyati-interactive`, `/donyati-demo-assessment`, `/donyati-assessment`, `/donyati-review-assessment`, `/donyati-review`, `/donyati-sow-review`, `/donyati-summarize`, `/donyati-start`, `/donyati-help` — they fill in a short form and drive the right tool for you. You can still just describe what you want in plain English instead. Full translation table + examples in `USAGE_GUIDE.md` §3B.
 
 ---
 
 ## Setup — ChatGPT
 
 Same server, same sign-in, no API key. Requires a ChatGPT plan (and, on business plans, a workspace admin) that allows custom connectors.
+
+**Donyati workspace users:** prefer the **Donyati Expert Agents ChatGPT plugin** (`donyati-expert-agents-chatgpt/` in the repo, published to the workspace by an admin). It is this same connector plus Oracle Expert, Platform Advisor, Document Reviewer, Client Knowledge and Deliverables skills, and it replaces the retired custom GPTs. The manual steps below still work.
 
 1. **Settings → Connectors → add a custom connector / MCP server.** On some plans this sits behind a **Developer mode** or **Advanced** toggle; the exact location moves between ChatGPT releases.
 2. Fill in:
@@ -172,18 +177,23 @@ claude mcp add --transport http expert-agents \
 
 You'll get every tool the connector serves — just no `/donyati-*` slash commands:
 
-- **Experts:** `consult`, `compare`, `summarize`, `review_document`, `review_sow`, `review_assessment`
-- **Knowledge:** `search_knowledge`, `search_client_knowledge`, `add_client_knowledge`, `ingest_client_document`, `search_accelerators`, `get_client_briefing`
-- **Clients & projects:** `list_organizations`, `create_organization`, `list_projects`, `create_engagement`, `get_lineage`
-- **POCs:** `list_pocs`, `create_poc`, `update_poc`
-- **Deliverables:** `list_deliverables`, `generate_deliverable`, `assess_vendor_demo`, `propose_assessment`
-- **Share links:** `revoke_share_links`, `create_collection_link`, `revoke_collection_link`
+- **Experts:** `consult`, `compare`, `summarize`, `review_document`, `review_sow`, `generate_scoping_questions`
+- **Knowledge:** `search_knowledge`, `search_accelerators`, `search_client_references`
+- **Client knowledge:** `search_client_knowledge`, `add_client_knowledge`, `update_client_knowledge`, `list_client_documents`, `ingest_client_document`, `get_client_briefing`
+- **Clients & projects:** `list_organizations`, `create_organization`, `list_projects`, `create_engagement`
+- **Deliverables:** `list_deliverables`, `generate_deliverable`, `render_document`, `export_deliverable_workbook`
+- **Share links (Assessment Kit permission):** `revoke_share_links`, `create_collection_link`, `revoke_collection_link`
 - **read.ai:** `connect_readai`, `list_my_readai_meetings`, `ingest_readai_meeting`
-- **Roster & setup:** `list_agents`, `list_platforms`, `whoami`, `search_compliance_posture` (admin)
+- **Roster & setup:** `list_agents`, `list_platforms`, `whoami`
 
-Production serves 29 of these today. `get_lineage`, `propose_assessment`, `revoke_share_links`,
-`create_collection_link` and `revoke_collection_link` are on `dev` and reach plugin users only
-after the next promotion to `main` and republish.
+Those are the tools every role is sent. Sales also gets recommendations, RFP answers and POC
+tracking; delivery also gets engagement lifecycle, assessments, vendor demo scoring and the
+client portal; contributors get the library submission tools; admins and developers get
+everything. A `dea_*` key is sent every tool its scopes allow. The live list is whatever
+`tools/list` returns for you, so this page does not count them.
+
+A tool that exists only on `dev` reaches plugin and connector users after the next promotion
+to `main`.
 
 ---
 

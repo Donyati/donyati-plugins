@@ -46,6 +46,13 @@ Calls the `review_document` tool, which returns:
 
 Run this on a deliverable **before** it goes to the client. Use `/donyati-summarize` instead when you just need a neutral recap.
 
+## Reviewing a document already stored for a client
+
+If the document is already in Expert Agents, do not paste it. Call `list_client_documents` for
+the client, take the document's `contentId`, and call `review_document` with `contentId` and
+`organizationId` instead of `content`. The server reads the stored text after checking you can
+reach that client and project. Pass exactly one of `content` or `contentId`.
+
 ## Reviewing a client's document
 
 A review reads better when the expert knows the engagement. Before calling `review_document`:

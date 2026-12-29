@@ -19,7 +19,7 @@ The easiest way in. Describe what you're trying to do and the assistant routes y
 1. **Ask a platform expert** (Oracle EPM, SAP, etc.) — `/donyati-ask`, `/donyati-compare`. Add an industry overlay with `— industry: <slug>` (run `/donyati-agents` to see available slugs)
 2. **Review or summarize a document** — `/donyati-review`, `/donyati-summarize`, `/donyati-sow-review` (Havagi, the firm SOW reviewer)
 3. **Look up what we know about a client** — `/donyati-client-search`, `/donyati-briefing`
-4. **Generate deliverables** — `/donyati-deliverables` (RFP deck, exec summary, requirements, data source inventory, response repository)
+4. **Generate deliverables** — `/donyati-deliverables` (RFP deck, exec summary, requirements, data source inventory, response repository); `/donyati-diagram` for a branded diagram as a picture
 5. **Set up a new client or project** — `/donyati-new-client`, `/donyati-new-project`
 6. **Add knowledge or upload a client document** — `/donyati-add-knowledge`, `/donyati-upload`
 

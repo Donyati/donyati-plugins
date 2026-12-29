@@ -78,14 +78,16 @@ Turn a demo transcript into a defensible scorecard. Calls the `assess_vendor_dem
 | `organizationId` | Required. From `list_organizations` |
 | `projectId` | Required to generate. From `list_projects` |
 | `transcriptContentId` | The demo transcript. Omit to list the client's documents |
+| `transcriptContentIds` | Every recording of the demo, in order, when there are several (up to 12). One scorecard for all of them |
+| `speakers` | Who each `Speaker 1` label is. See Naming the speakers below |
 | `notesContentId` | Optional consultant notes. Citations may quote these too |
 | `vendorLabel` | The vendor being evaluated, e.g. `Anaplan` |
 | `incumbentLabel` | Optional — what to write the positioning section against |
 | `title` | Optional. Defaults to "`<vendor>` demo — requirements fit" |
-| `areas` | The requirement areas, in report order. `weight` defaults to `important`. See below on `detail` |
+| `areas` | The requirement areas, in report order. `weight` defaults to `important`. Omit it to score against the project's own list, read once from its RFP or requirements document and reused for every vendor. See below on `detail` |
 | `list` | `true` lists the scorecards already generated for that project. **`projectId` is required with it** — a listing is per project, not per client |
 | `assessmentId` | Re-read an existing scorecard, or correct it when `operation` is set |
-| `operation` | `edit-row`, `undo-row`, `reweight`, `set-status` or `delete` — see Correcting a scorecard |
+| `operation` | `edit-row`, `undo-row`, `reweight`, `set-status`, `delete`, `regenerate-prose` or `undo-regenerate` — see Correcting a scorecard |
 | `additionalInstructions` | Extra scoring guidance |
 
 ## `detail` is what makes the scorecard specific
@@ -103,10 +105,11 @@ client's wording:
 }
 ```
 
-If you have the client's requirements document to hand, read the capabilities out of it and pass
-them here. The web form can do this for you — Deliverables → Vendor Demo Assessment →
-**Extract areas from a requirements document…** reads a document on the project and prefills the
-editable area list. That extraction is web-only; from the connector, pass the `detail` yourself.
+If the client's RFP or requirements document is on the project, you don't have to type any of
+this. Leave `areas` out and the list, with its `detail`, is read from that document. Pass
+`requirementsContentId` to read a different document, or `refreshAreas: true` after the
+requirements change. The web form does the same with **Extract areas from a requirements
+document…**, which fills in an area list you can edit.
 
 ## Getting the transcript in
 
@@ -123,16 +126,33 @@ Document Workspace, or — if the demo was a recorded call — pull it from read
 
 Or import a transcript from elsewhere with `/donyati-upload`.
 
-## Long transcripts get truncated — the reply says so first
+## Long demos and several recordings
 
-Transcript text over 120,000 characters and consultant notes over 30,000 characters are cut to
-fit the scoring prompt. When that happens the reply **opens** with `⚠️ Source truncated` and the
-exact character counts, before the title and the score, and it does so on a re-read and after a
-correction too, not only on the first generation. **Report those counts to the person you are
-answering, ahead of the scores.** Anything the vendor showed only in the cut portion is not scored —
-capabilities discussed late in a long demo can come back `not-addressed` for exactly this reason,
-not because the vendor never showed them. If a scorecard looks thin on late-demo capabilities and
-the transcript is long, check for that line before treating the gap as real.
+The whole transcript is scored, however long it is. Never split one, and never score the
+recordings of one demo separately: pass all of them in `transcriptContentIds`, in order, in one
+call. A long demo is scored in segments, in the background. The reply then gives an assessment id
+and says scoring is in progress. Read that id again for progress, and do not start a second run.
+
+Scorecards made before late September 2026 could stop at a length limit. Re-reading one of those
+opens with `⚠️ Source truncated` and the number of characters that were left out. **Report those
+counts ahead of the scores**, because a capability shown only in that part reads as a gap. Scoring
+the demo again fills it.
+
+## Naming the speakers
+
+Some transcripts only say `Speaker 1`. The scorer then has to guess who is the vendor and who is
+the client. Name them once, with `speakers` here or under **Speakers** in the document's menu in
+the web app:
+
+```json
+{ "Speaker 1": { "name": "Dana Reed", "party": "vendor" },
+  "Speaker 2": { "name": "Priya Nair", "party": "client" } }
+```
+
+`party` is `vendor`, `client` or `consultant`, and only the vendor's turns count as evidence. The
+names are saved on the transcript and used every time it is scored. With several recordings, key
+the map by transcript id, because `Speaker 1` is usually a different person in each:
+`{ "412": { "Speaker 1": { … } }, "413": { "Speaker 1": { … } } }`.
 
 ## Correcting a scorecard
 
@@ -147,6 +167,8 @@ tool, without leaving the conversation: pass the `assessmentId` plus an `operati
 | `reweight` | `areaId`, `weight` | Change one area's weight; the weighted total moves, the plain mean does not |
 | `set-status` | `status: "final"` or `"draft"` | Finalize the scorecard, or reopen a final one for correction |
 | `delete` | nothing else | Remove the scorecard and every area, row and follow-up in it. Permanent, and refused on a final one until it is reopened |
+| `regenerate-prose` | nothing else | Rewrite the summary, positioning and area text from the corrected scores |
+| `undo-regenerate` | nothing else | Put the text back as it stood before the last regeneration |
 
 Row and area ids come off the scorecard the tool returns. To find an assessment you generated
 earlier, call the tool with `list: true` plus **both** the `organizationId` and the `projectId` —
@@ -167,8 +189,8 @@ the default question — it does **not** remove the row from the follow-up list,
 you want, since the row still needs an answer.
 
 **A correction is held to the same evidence standard as the original.** Moving a row to
-`demonstrated`, `discussed` or `deferred` re-checks its citation against the transcript and
-notes. If the excerpt is not there, the row is stored one tier down — `claimed` for the first
+`demonstrated`, `discussed` or `deferred` checks its citation against every recording and the
+notes. A verified quote you leave as it is stays verified. If the excerpt is not there, the row is stored one tier down — `claimed` for the first
 two, `not-addressed` for a deferral — and the reply opens with a ⚠️ notice saying so. The fix
 is to paste the real wording from the source, not to assert the tier again. The scorecard names
 the tier a row **fell from** where that happened, so "recorded as Deferred and lowered to Not
@@ -185,6 +207,14 @@ ping-ponging between the last two. Once every correction on a row has been undon
 answers that there is nothing to undo rather than re-applying one.
 The same Undo control is on the scorecard in the web app, against any row with a correction still
 standing.
+
+**Text written before a correction is flagged.** A correction recomputes every number but not the
+text the scorer wrote. After one, the reply leads with **Text predates corrections**, and a row whose
+tier, score or citation changed without new text is marked **Text predates correction**. Finalizing
+still works and repeats the warning. `regenerate-prose` rewrites the summary, positioning and area
+text from the corrected scores and clears the scorecard-level warning; it is one model call, and it
+does not rewrite a flagged row's own text, which you fix with `edit-row` and an `assessment`.
+`undo-regenerate` puts the previous text back. Both are refused on a final scorecard.
 
 **A final scorecard is locked.** Once `set-status: "final"` has been set, `edit-row`, `undo-row`
 and `reweight` are all refused until you reopen it with `set-status: "draft"`. The reply says so

@@ -19,7 +19,7 @@ No arguments. Calls the `list_agents` tool and presents the roster.
 
 - **Products** — platform experts (Oracle EPM, SAP, Snowflake, …) → ask via `/donyati-ask`
 - **Industries** — vertical experts (insurance, manufacturing, retail, …) → ask via `/donyati-ask <question> — industry: <slug>` (stacks an industry lens on the platform answer)
-- **Donyati** — firm specialty agents (Havagi SOW reviewer → `/donyati-sow-review`; practice agents such as Change Management → `/donyati-ask … — platform: change-management`)
+- **Donyati**: firm specialty agents (Havagi SOW reviewer → `/donyati-sow-review`; practice agents Change Management, Cloud Assurance, AI Governance, Technology Roadmap, Donyati IP & Products, Organizational Effectiveness (OEP) and Financial Accounting → `/donyati-ask … — platform: change-management|cloud-assurance|ai-governance|technology-roadmap|donyati-products|organizational-effectiveness|financial-accounting`; security knowledge agent Security Compliance → `/donyati-ask … — platform: security-compliance`). Six coverage agents (`sapai`, `onestreamai`, `oracle-analytics`, `boomi`, `netsuite`, `analytics-bi`) are listed under their vendor categories like Finario
 
 ## When to use
 

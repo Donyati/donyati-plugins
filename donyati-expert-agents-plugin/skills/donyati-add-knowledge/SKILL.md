@@ -20,8 +20,17 @@ Capture what you just learned about a client (from a call, email, or meeting) in
 3. Break the notes into discrete facts — each with a short `category`, `subject`, and `detail`.
 4. Call the `add_client_knowledge` tool to store them.
 
-Items are saved as **drafts pending admin review**, matching the web upload flow. They become
-searchable via `/donyati-client-search` once an admin confirms them.
+Items are saved as **drafts**, matching the web upload flow. A draft is not searchable and is
+not used in any answer, summary or briefing until someone with Clients (Manage) on that client
+confirms it on the web review page. Say so when you report back.
+
+The reply lists the new items' ids. Until they are confirmed:
+
+- `search_client_knowledge` with `includeMyDrafts: true` shows your own drafts, marked as drafts.
+  It needs your personal sign-in; an API key cannot use it.
+- `update_client_knowledge` with `organizationId`, `knowledgeId` and `detail` corrects one;
+  with `delete: true` it deletes one permanently. It works on confirmed facts too, under the
+  same rules as the web review page, and editing never confirms a draft.
 
 ## Recording an assessment result
 
@@ -53,4 +62,5 @@ at organization level rather than disappearing.
 
 ## Note
 
-Facts you add are authoritative the moment they're saved — keep them accurate and concise.
+Facts you add are drafts until someone confirms them. Keep them accurate and concise so the
+review is quick.

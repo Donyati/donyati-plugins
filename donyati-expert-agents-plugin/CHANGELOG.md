@@ -2,6 +2,57 @@
 
 All notable changes to the Donyati Expert Agents plugin are documented here. Version numbering follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [2.14.0] — 2026-12-29
+
+Four new commands, and guides that match what the connector does today. The tools behind them are
+already on production.
+
+### Added
+- **`/donyati-pitch` — sales recommendations and pitch drafts (AB#7367).** Which Donyati products
+  fit a client, or which clients to pitch a product to, each with fit, confidence and the quoted
+  client evidence behind it. New tools `recommend_products`, `find_clients_for_product` (reads
+  results, or starts a campaign across every client with `run: true`), `review_opportunity` and
+  `export_pitch` (a Word pitch draft built only from stored evidence). Registered as a prompt.
+- **`/donyati-scope` — scoping questions from the expert agents (AB#7160).** The Scoping
+  Wizard reaches the connector: `generate_scoping_questions` consults each platform's expert
+  agent (module-specific, industry-framed, grounded in the named client's knowledge) and
+  assembles the discovery question set with a Grounding footer. Registered as a prompt, so it
+  appears in Claude Desktop and claude.ai as well as Claude Code.
+- **`/donyati-diagram` — one Donyati-branded diagram as a PNG (AB#9971).** From Mermaid, D2 or a
+  designed layout such as layers, pillars, a journey, a funnel or a capability map.
+- **`/donyati-product-docs` — a Donyati product's documents (AB#9939).** Find and search the
+  published ones, and generate a draft. Product owners can publish.
+- **More experts in `/donyati-ask` and `/donyati-agents`.** SAP AI, OneStream AI, Oracle Analytics,
+  Boomi, NetSuite and Analytics & BI, plus the Donyati knowledge agents Cloud Assurance, AI
+  Governance, Technology Roadmap, Donyati IP & Products, Organizational Effectiveness, Financial
+  Accounting and Security Compliance.
+
+### Changed
+- **`/donyati-deliverables` brands content you wrote.** `render_document` turns it into a
+  PowerPoint, HTML presentation, animated story, Word document, Excel workbook, PDF report or
+  diagram. An RFP deck can use designed slides with `deck_style: designed`.
+- **`/donyati-interactive` is the Assessment Kit (AB#9942).** It needs the Assessment Kit
+  permission, and the kit switched on for the client.
+- **`/donyati-client-search` can show your own drafts** with `includeMyDrafts: true`, and
+  `/donyati-add-knowledge` explains how to correct or delete one with `update_client_knowledge`.
+- **`/donyati-review` and `/donyati-summarize` read a stored client document** by its `contentId`,
+  so you do not have to paste it. `/donyati-upload` explains when to upload the file instead.
+- **`/donyati-help` lists every command by role**, and explains why some are missing for you. In
+  the connector you see the tools your role includes.
+
+### Fixed
+- **`/donyati-demo-assessment` no longer says long transcripts are cut (AB#11771).** The whole
+  demo has been scored in segments since September 2026. The skill now explains several
+  recordings, naming the speakers, and leaving `areas` out to use the project's RFP. It also says
+  a corrected quote is checked against every recording (AB#11789), and how to rewrite the text
+  after a correction, or undo that.
+- **`/donyati-add-knowledge` no longer says new facts count at once.** They are drafts until
+  someone confirms them.
+- **`/donyati-ask` and `/donyati-agents` no longer call live agents dev only.** Examples use
+  Oracle's current product names.
+
 ## [2.13.0] — 2026-10-08
 
 The MCP tools below reach production with the Idea Board promotion. This release is what

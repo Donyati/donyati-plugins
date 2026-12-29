@@ -31,11 +31,11 @@ Use the `consult` MCP tool from the `expert-agents` server to ask a platform exp
 
 ## Supported Platforms
 
-`oracle-epm`, `oracle-erp`, `oracle-integration`, `oracleai`, `sap`, `onestream`, `microsoft`, `microsoftai`, `workday`, `workdayai`, `salesforce`, `salesforceai`, `snowflake`, `snowflakeai`, `databricks`, `databricksai`, `informatica`, `stibo`, `aws`, `gcp`, `tagetik`, `anaplan`, `blackline`, `blacklineai`, `planful`, `prophix`, `change-management` (Donyati practice agent — Change Management / process and adoption support)
+`oracle-epm`, `oracle-erp`, `oracle-integration`, `oracleai`, `sap`, `onestream`, `microsoft`, `microsoftai`, `workday`, `workdayai`, `salesforce`, `salesforceai`, `snowflake`, `snowflakeai`, `databricks`, `databricksai`, `informatica`, `stibo`, `aws`, `gcp`, `tagetik`, `anaplan`, `blackline`, `blacklineai`, `planful`, `prophix`, `finario`, `sapai` (SAP Business AI: Joule, BTP AI Core, Generative AI Hub; companion of `sap`), `onestreamai` (SensibleAI, Solution Exchange; companion of `onestream`), `oracle-analytics` (OAC, Fusion Data Intelligence, Analytics Publisher, OTBI), `boomi` (AtomSphere iPaaS, EPM and ERP connectors), `netsuite` (NetSuite ERP, SuiteCloud, EPM integration), `analytics-bi` (Power BI and Fabric, Tableau, Looker), `change-management` (Donyati practice agent, Change Management / process and adoption support), `cloud-assurance` (Donyati practice agent, EPM Cloud Assurance 2.0 product, patch validation and monitoring), `ai-governance` (Donyati practice agent, AI program, standards, delivery controls, evaluation), `technology-roadmap` (Donyati practice agent, application rationalization method, TIME, roadmap), `donyati-products` (Donyati practice agent, product catalogue, accelerators, fit and positioning)
 
 Run `/donyati-platforms` to see the live list with article counts.
 
-`change-management` is a practice agent and does not appear in `/donyati-platforms` (vendor platforms only); see `/donyati-agents` under Donyati. Not yet on the production connector — dev only until AB#6839 promotes it.
+`change-management`, `cloud-assurance`, `ai-governance`, `technology-roadmap`, `donyati-products`, `organizational-effectiveness`, `financial-accounting` (practice) and `security-compliance` (security) are Donyati knowledge agents and do not appear in `/donyati-platforms` (vendor platforms only); see `/donyati-agents` under Donyati.
 
 ## Industry lens
 
@@ -56,9 +56,13 @@ Management — are asked with `platform: <slug>` exactly like a product. `/donya
 
 ```
 /donyati-ask How do we handle change fatigue on a lean FP&A team — platform: change-management
+/donyati-ask What does Cloud Assurance check after the monthly Planning patch? — platform: cloud-assurance
+/donyati-ask Which AI tools are approved for client work and where is that written? — platform: ai-governance
+/donyati-ask How does Donyati score applications with TIME? — platform: technology-roadmap
+/donyati-ask Which Boomi connector loads data into FCC? — platform: boomi
+/donyati-ask Which Donyati product fits a mid-market FCC client that wants close automation? — platform: donyati-products
+/donyati-ask Is our SOC 2 Type II report current, and what period did it cover? — platform: security-compliance
 ```
-
-Not yet on the production connector — dev only until AB#6839 promotes it.
 
 ## Working on a client
 

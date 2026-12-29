@@ -311,6 +311,10 @@
               "Search Donyati's knowledge base for predictive forecasting articles."
             ],
             [
+              "/donyati-diagram",
+              "Use Donyati to draw a hub and spoke diagram of our Oracle EPM platform for a 16:9 slide."
+            ],
+            [
               "/donyati-platforms",
               "List all Donyati expert platforms."
             ],
@@ -589,6 +593,11 @@
               "Anytime you need a client-ready artifact fast"
             ],
             [
+              "/donyati-diagram",
+              "Draw one Donyati-branded diagram as a PNG picture",
+              "A flow, architecture picture or concept graphic for a slide or document"
+            ],
+            [
               "/donyati-rfp-response",
               "Generate an RFP/proposal response deck (PowerPoint)",
               "RFP due, proposal in flight"
@@ -669,7 +678,7 @@
           "items": [
             "/donyati-ask How do you handle intercompany eliminations in OneStream?",
             "/donyati-ask Best Anaplan calculation strategy for a 100M-cell driver model?",
-            "/donyati-ask What's the migration path from Hyperion Planning to Oracle EPBCS?",
+            "/donyati-ask What's the migration path from Hyperion Planning to Oracle Planning?",
             "/donyati-ask platform: snowflake — explain Cortex Search vs Cortex Analyst"
           ]
         },
@@ -811,12 +820,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Scenario: You have a check-in with a client running Oracle EPBCS. Workflow:"
+          "text": "Scenario: You have a check-in with a client running Oracle Planning. Workflow:"
         },
         {
           "type": "numbered",
           "items": [
-            "/donyati-ask What are common 30-day post-launch issues with EPBCS data integration? — get expert-level talking points anchored in Donyati's experience.",
+            "/donyati-ask What are common 30-day post-launch issues with Oracle Planning data integration? — get expert-level talking points anchored in Donyati's experience.",
             "/donyati-summarize [paste last week's meeting transcript] — output: action_items. Confirm what's done before the call."
           ]
         },
@@ -928,7 +937,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The expert agents call out to OpenRouter; first response can take 5-15 seconds. Subsequent responses are usually faster. If responses consistently take more than 30 seconds, ping Matt — could be a model routing issue."
+          "text": "Expert agents answer through Azure OpenAI, and the first response can take 5-15 seconds. Subsequent responses are usually faster. If responses consistently take more than 30 seconds, ping Matt — could be a model routing issue."
         },
         {
           "type": "heading",
@@ -993,7 +1002,21 @@
       "content": [
         {
           "type": "paragraph",
-          "text": "The plugin publishes separately from the web app: a release is live for plugin users only after it reaches the main branch and the public marketplace copy is synced. The version below is what plugin.json currently declares."
+          "text": "The plugin publishes separately from the web app: a release is live for plugin users only after it reaches the main branch and the public marketplace copy is synced."
+        },
+        {
+          "type": "heading",
+          "text": "v2.14.0 — four new commands",
+          "level": 2
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "/donyati-pitch — which Donyati products fit a client, or which clients to pitch a product to, with a Word pitch draft",
+            "/donyati-scope — a discovery question set built by each platform's expert agent",
+            "/donyati-diagram — one Donyati-branded diagram as a PNG",
+            "/donyati-product-docs — find, search, generate and publish a Donyati product's documents"
+          ]
         },
         {
           "type": "heading",
@@ -1020,12 +1043,12 @@
         },
         {
           "type": "heading",
-          "text": "v2.6.0 — interactive deliverables, written but not yet published",
+          "text": "v2.6.0 — interactive deliverables",
           "level": 2
         },
         {
           "type": "paragraph",
-          "text": "The skill and its three tools are on the dev branch and the published plugin does not carry them, which is why 2.7.0 skipped the number rather than reusing it. When it lands you get /donyati-interactive, which authors a swimlane, roadmap or architecture diagram as a JSON spec, renders it to a self-contained interactive HTML page, and returns viewer, download and revocable share links."
+          "text": "/donyati-interactive authors a swimlane, roadmap or architecture diagram as a JSON spec, renders it to a self-contained interactive HTML page, and returns viewer, download and revocable share links. It is the Assessment Kit: it needs that permission, and the kit switched on for the client."
         }
       ]
     },

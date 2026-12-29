@@ -16,7 +16,7 @@ Create an engagement under a client so knowledge and documents stay scoped to th
 ## Examples
 
 ```
-/donyati-new-project Acme FCCS Implementation
+/donyati-new-project Acme FCC Implementation
 /donyati-new-project Meridian RFP Response 2026
 ```
 

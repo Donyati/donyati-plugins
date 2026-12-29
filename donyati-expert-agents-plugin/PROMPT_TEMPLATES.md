@@ -103,7 +103,7 @@ for "<CLIENT>" first if you don't have the id).
 Turn 2
 Use the Donyati consult tool, platform <PLATFORM>. Give me likely talking
 points and common 30/60/90-day post-launch issues for a client running
-<PRODUCT — e.g. Oracle EPBCS>, focused on <THEIR CURRENT PHASE>.
+<PRODUCT — e.g. Oracle Planning>, focused on <THEIR CURRENT PHASE>.
 
 Turn 3 (optional)
 Use the Donyati summarize tool, output action_items, on last meeting's notes:

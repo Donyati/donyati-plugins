@@ -20,12 +20,23 @@ Search what Donyati already knows about a client or a specific project.
 3. Call the `search_client_knowledge` tool with that `organizationId` (and `projectId`) and your query.
 4. Summarize the matching items, citing each.
 
+## Your own drafts
+
+Facts you added with `/donyati-add-knowledge` and insights from documents you uploaded are drafts
+until someone confirms them, so a normal search does not return them. Pass
+`includeMyDrafts: true` to see yours as well. Each comes back marked
+**DRAFT, awaiting review**; say so whenever you use one. You only ever see your own drafts,
+never a colleague's, and the option needs your personal sign-in rather than an API key.
+
+Every item shows its knowledge id (`id N`). To correct or delete one, call
+`update_client_knowledge` with that id.
+
 ## Examples
 
 ```
 /donyati-client-search Northwind close timeline
 /donyati-client-search Meridian who are the key stakeholders
-/donyati-client-search Northwind — project: FCCS Implementation — open risks
+/donyati-client-search Northwind — project: FCC Implementation — open risks
 ```
 
 ## DDO projects
@@ -34,4 +45,4 @@ If the client's project is run in Discovery to Delivery (DDO), pick it from `/do
 
 ## Output
 
-Confirmed knowledge items only (subject, detail, category, confidence). Use these as briefing material — they reflect Donyati's captured understanding of the client, not public marketing.
+Confirmed knowledge items (subject, detail, category, confidence, id), plus your own drafts when you asked for them. Use these as briefing material — they reflect Donyati's captured understanding of the client, not public marketing.

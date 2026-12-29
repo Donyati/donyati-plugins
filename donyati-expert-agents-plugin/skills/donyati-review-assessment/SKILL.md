@@ -1,6 +1,6 @@
 ---
 name: donyati-review-assessment
-description: Have an expert critique an assessment TEMPLATE — its dimensions, questions, maturity levels and recommendations — before it is published. For assessment content authors, not for scoring a client's answers.
+description: Have an expert critique a DoEvolve assessment TEMPLATE — its dimensions, questions, maturity levels and recommendations — before it is published. For assessment content authors, not for scoring a client's answers.
 ---
 
 # /donyati-review-assessment — Expert Review of an Assessment Template

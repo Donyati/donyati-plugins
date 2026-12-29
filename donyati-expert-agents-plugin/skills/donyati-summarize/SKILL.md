@@ -33,6 +33,14 @@ Use the `summarize` MCP tool from the `expert-agents` server to summarize docume
 - **Key Points** — 5-10 bullet points
 - **Platform Insights** — Technology-specific observations and recommendations
 
+## Summarizing a document already stored for a client
+
+If the document is already in Expert Agents (uploaded on the web, or ingested earlier), do not
+paste it. Call `list_client_documents` with the `organizationId` (and `projectId`), take the
+document's `contentId`, and call `summarize` with `contentId` and `organizationId` instead of
+`content`. The server reads the stored text, after checking you can reach that client and
+project. Pass exactly one of `content` or `contentId`.
+
 ## Summarizing for a specific client
 
 To have the summary written with the engagement in mind:

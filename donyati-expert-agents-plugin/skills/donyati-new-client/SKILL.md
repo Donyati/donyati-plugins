@@ -23,7 +23,7 @@ Stand up a new client organization (a prospect or new account) without waiting f
 
 ```
 /donyati-new-client Acme Manufacturing
-/donyati-new-client Meridian Insurance — domain: meridian.com — industry: Insurance
+/donyati-new-client Meridian Insurance — domain: meridian.example — industry: Insurance
 ```
 
 ## Next step

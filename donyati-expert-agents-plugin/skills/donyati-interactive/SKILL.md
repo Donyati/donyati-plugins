@@ -1,13 +1,28 @@
 ---
 name: donyati-interactive
-description: Generate an interactive HTML deliverable for a client — process swimlane, technology roadmap, or architecture diagram — authored as a JSON spec in conversation and rendered by Expert Agents, returned as viewer/download/share links.
+description: Assessment Kit. Generate an interactive deliverable for an assessment client — process swimlane, technology roadmap, or architecture diagram — authored as a JSON spec in conversation and rendered by Expert Agents, returned as viewer/download/share links. Needs the Assessment Kit permission, and the kit switched on for the client.
 ---
 
-# /donyati-interactive — Interactive HTML Deliverables
+# /donyati-interactive — Assessment Kit deliverables
 
 Turn engagement content into an interactive, self-contained HTML deliverable
 (a process swimlane, a technology roadmap, or an architecture diagram) —
 something a client can click through, not a static slide.
+
+These are the **Assessment Kit**: the only deliverables that keep versions and
+can be published, shared by link and put on the client portal. Two things have
+to be true before the tools work:
+
+- **You hold the Assessment Kit permission.** It is held by the people who run
+  assessment projects. Without it the kit types are not listed and the sharing
+  and publishing tools are not sent to you; an administrator grants it with the
+  Assessment Kit role.
+- **The kit is switched on for the client.** If the tool replies that a type is
+  turned off for the client, an admin switches it on on the client's page
+  (Allowed deliverables).
+
+For a branded presentation or story for any client, use `/donyati-deliverables`
+instead: those are files and need neither.
 
 ## Usage
 

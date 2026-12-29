@@ -1,6 +1,6 @@
 ---
 name: donyati-assessment
-description: Draft a client assessment from what has already been ingested for a project — questions aimed at what the discovery material does NOT answer — and check what became of the proposals already drafted: pushed, edited since, withdrawn, or waiting on a fix. Publishing stays with a consultant in the admin console.
+description: Draft a DoEvolve client assessment (a questionnaire, not an Assessment Kit deliverable) from what has already been ingested for a project — questions aimed at what the discovery material does NOT answer — and check what became of the proposals already drafted: pushed, edited since, withdrawn, or waiting on a fix. Publishing stays with a consultant in the admin console.
 ---
 
 # /donyati-assessment — Draft a client assessment, and track it

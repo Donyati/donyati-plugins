@@ -1,6 +1,6 @@
 # Donyati Expert Agents — Plugin Usage Guide
 
-**Version:** 2.13.0  ·  **Audience:** Sales / Presales / Marketing / Customer Success  ·  **Last updated:** 2026-10-08
+**Version:** 2.14.0  ·  **Audience:** Sales / Presales / Marketing / Customer Success  ·  **Last updated:** 2026-12-29
 
 This guide walks you from "I want to use this" to "I'm getting real work done from Claude" in under five minutes. Complements the README (quick reference) with troubleshooting, role-based workflow examples, and what to do when something goes wrong.
 
@@ -188,6 +188,7 @@ You can also just describe what you want in plain English and mention "Donyati" 
 | `/donyati-review` | "Have the Donyati expert review this SOW for scope risk." *(paste content)* |
 | `/donyati-sow-review` | "Use the Donyati review_sow tool on this SOW and give me the critical findings before I send it." *(paste content)* |
 | `/donyati-knowledge` | "Search Donyati's knowledge base for predictive forecasting articles." |
+| `/donyati-diagram` | "Use Donyati to draw a hub and spoke diagram of our Oracle EPM platform for a 16:9 slide." |
 | `/donyati-platforms` | "List all Donyati expert platforms." |
 | `/donyati-agents` | "List all Donyati expert agents — platforms, industries, and specialty agents." |
 
@@ -206,6 +207,10 @@ All workflow examples in §5 work identically on Desktop/web — by slash comman
 ## 3C. Setup — ChatGPT
 
 Same connector as Claude Desktop, same sign-in, no API key. What differs is that ChatGPT does not show the `/donyati-*` slash commands — see the note at the end of this section.
+
+> **Donyati ChatGPT workspace: install the plugin instead.** Open **Plugins**, find **Donyati Expert Agents** among the workspace's plugins and click **Install**. It is this same connector plus skills for Oracle questions, platform comparisons, document review, client knowledge and deliverables, so ChatGPT knows which tool to use without the slash commands. Use the steps below only if the plugin is not in your list.
+>
+> **Use your Donyati ChatGPT account, not a personal one.** Sign-in is always your Donyati Microsoft account, so a personal ChatGPT plan can technically connect, but client knowledge does not belong in a personal ChatGPT account.
 
 ### Step 1 — Add the connector
 
@@ -275,6 +280,7 @@ The `/donyati-*` commands are MCP **prompts**. Claude surfaces those; ChatGPT do
 | `/donyati-compare` | Multi-agent platform comparison | Pitch prep, RFP responses, scoping |
 | `/donyati-knowledge` | Search curated knowledge base | Pull verified citations for content |
 | `/donyati-accelerators` | Search the delivery accelerator library — scripts, templates, workbooks, toolkits | Before building something Donyati has already built |
+| `/donyati-product-docs` | Find the latest published document for a Donyati IP product, search across product documents, or (owners) generate and publish one | When someone asks for "the latest one-pager" or the current user guide |
 | `/donyati-platforms` | List all platforms covered | When you don't know the right slug |
 | `/donyati-agents` | Full agent roster — platforms, industries, Donyati specialty agents | When you want the complete picture, or an industry slug for the tip below |
 
@@ -301,9 +307,10 @@ The `/donyati-*` commands are MCP **prompts**. Claude surfaces those; ChatGPT do
 | Command | What it does | When to use it |
 |---|---|---|
 | `/donyati-deliverables` | List and generate deliverables for a client — 11 types: RFP response (PowerPoint), executive summary, client briefing, assessment summary, custom summary (web decks), requirements, data source inventory, response repository (Word docs), plus swimlane, roadmap and architecture diagram (interactive HTML) | Anytime you need a client-ready artifact fast |
+| `/donyati-diagram` | Draw one Donyati-branded diagram as a PNG picture | A flow, architecture picture or concept graphic for a slide or document |
 | `/donyati-rfp-response` | Generate an RFP/proposal response deck (PowerPoint) | RFP due, proposal in flight |
 | `/donyati-proposals` | Answer an RFP question by question: list proposals, read the question tree, draft grounded answers with sources, accept answers, export to Word | Working an RFP question by question rather than generating a whole deck at once |
-| `/donyati-interactive` | Generate an interactive HTML deliverable — swimlane, roadmap, architecture diagram — with viewer, download and share links | A process or roadmap that reads better clickable than as a slide |
+| `/donyati-interactive` | Assessment Kit: generate an interactive deliverable — swimlane, roadmap, architecture diagram — with viewer, download and share links. Needs the Assessment Kit permission, and the kit switched on for the client | An assessment client needs a process or roadmap they can click through |
 | `/donyati-demo-assessment` | Score a vendor demo against the client's requirement areas, with a verified transcript citation behind every score | Vendor selection, platform bake-off, demo debrief — see §4.10 |
 | `/donyati-assessment` | Draft a client assessment from a project's ingested material, and check what became of the ones already drafted | You want the client to answer the questions the material does not |
 | `/donyati-review-assessment` | Expert review of an assessment template's dimensions, questions and maturity levels | Before a template goes in front of a client |
@@ -335,7 +342,7 @@ deck archetypes.
 ```
 /donyati-ask How do you handle intercompany eliminations in OneStream?
 /donyati-ask Best Anaplan calculation strategy for a 100M-cell driver model?
-/donyati-ask What's the migration path from Hyperion Planning to Oracle EPBCS?
+/donyati-ask What's the migration path from Hyperion Planning to Oracle Planning?
 ```
 
 The platform is auto-detected from keywords. To force a platform:
@@ -485,10 +492,10 @@ Fix the critical findings, re-run if the changes were substantial, then send.
 
 ### 5.4 Customer Success — pre-call briefing
 
-**Scenario:** You have a check-in with a client running Oracle EPBCS.
+**Scenario:** You have a check-in with a client running Oracle Planning.
 
 ```
-/donyati-ask What are common 30-day post-launch issues with EPBCS data integration?
+/donyati-ask What are common 30-day post-launch issues with Oracle Planning data integration?
 ```
 → get expert-level talking points anchored in Donyati's experience.
 
@@ -589,7 +596,7 @@ If `donyati-expert-agents` isn't in the Installed tab, re-run the marketplace in
 
 ### Slow responses
 
-The expert agents call out to OpenRouter; first response can take 5-15 seconds. Subsequent responses on the same conversation are usually faster. If responses consistently take > 30s, ping Matt — could be a model routing issue.
+Expert agents answer through Azure OpenAI, and the first response can take 5-15 seconds. Subsequent responses on the same conversation are usually faster. If responses consistently take > 30s, ping Matt — could be a model routing issue.
 
 ### Rate limit hit
 
@@ -634,6 +641,21 @@ You should see `expert-agents` in the list. Open Claude Code and ask it to list 
 
 ## 10. Recent releases
 
+**Shipped in v2.14.0** — four new commands and refreshed guides:
+
+- `/donyati-pitch` — which Donyati products fit a client, or which clients to pitch a product to,
+  with the evidence behind each match and a Word pitch draft.
+- `/donyati-scope` — a discovery question set built by each platform's expert agent, grounded in
+  the named client's knowledge, with a Grounding footer.
+- `/donyati-diagram` — one Donyati-branded diagram as a PNG, from Mermaid, D2 or a designed layout.
+- `/donyati-product-docs` — find, search, generate and publish a Donyati product's documents.
+- `/donyati-deliverables` also brands content you wrote: PowerPoint, HTML presentation, animated
+  story, Word, Excel, PDF or diagram, through `render_document`.
+- `/donyati-demo-assessment` scores several recordings as one demo, uses the speaker names you
+  give it, and can take the requirement areas from the project's RFP.
+- `/donyati-client-search` can show your own drafts, and `/donyati-review` and
+  `/donyati-summarize` can read a document already stored for a client.
+
 **Shipped in v2.13.0** — Idea Board:
 
 - `/donyati-poc` describes the Idea Board behind every POC: `create_poc` takes an optional
@@ -667,14 +689,14 @@ You should see `expert-agents` in the list. Open Claude Code and ask it to list 
 **Shipped in v2.7.0** — the accelerator library:
 
 - `/donyati-accelerators` — search the reusable scripts, templates, workbooks and toolkits
+- `/donyati-product-docs` — find, search, generate or publish a Donyati IP product's documents
   consultants have already built. Published accelerators only, so it looks empty until
   contributors publish into it
 
-**v2.6.0 — interactive deliverables — is written but not published.** The skill and its three
-tools are on the `dev` branch; the published plugin does not carry them, which is why 2.7.0
-skipped the number rather than reusing it. When it lands you get `/donyati-interactive`, which
-authors a swimlane, roadmap or architecture diagram as a JSON spec, renders it to a
-self-contained interactive HTML page, and returns viewer, download and revocable share links.
+**Interactive deliverables.** The number 2.6.0 was held for `/donyati-interactive`, which is why
+2.7.0 skipped it; the command reached users with a later release. It authors a swimlane,
+roadmap, architecture diagram or domain estate as a JSON spec, renders it to a self-contained
+interactive HTML page, and returns viewer, download and revocable share links.
 
 **Shipped in v2.4.0** — SOW review, agent roster, and compliance posture:
 

@@ -28,7 +28,7 @@ The deck is built from **confirmed** client knowledge. If the assembler reports 
 ## Examples
 
 ```
-/donyati-rfp-response Acme — project: FCCS Implementation
+/donyati-rfp-response Acme — project: FCC Implementation
 /donyati-rfp-response Meridian — platform: Oracle EPM
 ```
 
